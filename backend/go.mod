@@ -7,7 +7,7 @@ require (
 	connectrpc.com/connect/v2 v2.0.2
 	github.com/cenkalti/backoff/v7 v7.0.3
 	github.com/kelseyhightower/envconfig v1.4.0
-	github.com/redis/go-redis/v9 v9.23.0
+	github.com/redis/go-redis/v9 v9.24.0
 	github.com/rs/cors v1.11.1
 	github.com/stretchr/testify v1.12.1
 	go.uber.org/fx v1.24.0
