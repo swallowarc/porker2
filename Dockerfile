@@ -60,8 +60,10 @@ FROM nginx:1.31.11-alpine AS final
 
 WORKDIR /app
 
-# Install ca-certificates for HTTPS connections
-RUN apk add --no-cache ca-certificates tzdata
+# Upgrade installed packages first so Alpine security fixes that the nginx base image
+# has not picked up yet (e.g. busybox) are applied, then install ca-certificates for HTTPS connections
+RUN apk upgrade --no-cache && \
+    apk add --no-cache ca-certificates tzdata
 
 # Copy built artifacts from previous stages
 COPY --from=build_frontend /app/build/web /usr/share/nginx/html
